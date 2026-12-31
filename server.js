@@ -39,13 +39,13 @@ app.post('/api/analyze', async (req, res) => {
       },
       generationConfig: {
         maxOutputTokens: max_tokens || 2000,
-        temperature: 0.4,
+        thinkingConfig: { thinkingLevel: 'minimal' }, // thinking counts against maxOutputTokens and could cut the JSON short
         responseMimeType: 'application/json',
       },
     };
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`,
       { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(geminiBody) }
     );
     const geminiData = await response.json();

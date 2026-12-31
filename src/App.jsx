@@ -459,7 +459,7 @@ export default function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'gemini-2.0-flash',
+          model: 'gemini-3.6-flash',
           max_tokens: 2000,
           messages: [{
             role: 'user',
